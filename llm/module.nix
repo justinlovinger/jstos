@@ -109,8 +109,6 @@ in
     i: user: jstos:
     let
       cfg = jstos.llm;
-
-      hostAddress = "10.231.${toString (136 + i)}.1";
       hostHome = config.users.users.${user}.home;
     in
     lib.nameValuePair (containerName user) (
@@ -121,7 +119,7 @@ in
             ephemeral = true;
 
             privateNetwork = cfg.webSearch != "system"; # The container can't reach the systems search engine if using a private network.
-            inherit hostAddress;
+            hostAddress = "10.231.${toString (136 + i)}.1";
             localAddress = "10.231.${toString (136 + i)}.2";
 
             bindMounts =
@@ -164,15 +162,6 @@ in
                 path = pkgs.path;
               };
 
-              # The default behavior of copying `/etc/resolv.conf` from the host isn't reliable.
-              # If the network configuration changes
-              # or is setup after the container starts,
-              # the container breaks.
-              networking = {
-                useHostResolvConf = false;
-                nameservers = [ hostAddress ];
-              };
-
               users.users.${containerUser} = {
                 isNormalUser = true;
                 home = containerHome;
@@ -193,6 +182,14 @@ in
               # which shouldn't matter for this.
               system.stateVersion = config.system.nixos.release;
             };
+          }
+          {
+            # The default behavior of copying `/etc/resolv.conf` from the host isn't reliable.
+            # If the network configuration changes
+            # or is setup after the container starts,
+            # the container breaks.
+            config.networking.useHostResolvConf = false;
+            extraFlags = [ "--resolv-conf=bind-host" ];
           }
           (lib.mkIf jstos.editor.enable {
             bindMounts = {
@@ -215,29 +212,6 @@ in
       )
     )
   ) config.jstos.users;
-
-  # See `networking` configuration in container.
-  # This is the other half of using the host's DNS.
-  services.dnsmasq = lib.mkIf (lib.any (cfg: cfg.enable) cfgs) {
-    enable = true;
-    resolveLocalQueries = false;
-    settings = {
-      interface = map (user: "ve-${containerName user}") enabledUsersList;
-      bind-dynamic = true; # `bind-dynamic` is needed to bind to containers when they start or restart.
-      cache-size = 0; # Caching could result in different behavior for containers than the host.
-      no-hosts = true; # For extra security, don't give the container extra information.
-      proxy-dnssec = true; # We just want dnsmasq to act as a forwarder.
-    };
-  };
-  networking.firewall.interfaces = builtins.listToAttrs (
-    map (
-      user:
-      lib.nameValuePair "ve-${containerName user}" {
-        allowedUDPPorts = [ 53 ];
-        allowedTCPPorts = [ 53 ];
-      }
-    ) enabledUsersList
-  );
 
   # Nat is required for containers to access the internet.
   networking.nat = lib.mkIf (lib.any (cfg: cfg.enable) cfgs) {
