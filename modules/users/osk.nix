@@ -25,6 +25,112 @@ let
           url = "https://github.com/jjsullivan5196/wvkbd/commit/05e9230a4ce5b2b319ecf711dcb0f29feadc1672.patch";
           hash = "sha256-Myoc5EHCPZiw4hpFTuU1Mr2ybPmUnSwzL8KPHLgWdFk=";
         })
+        (builtins.toFile "desktop-layout-without-fn.patch" ''
+          diff --git a/layout.deskintl.h b/layout.deskintl.h
+          index b8d547e..6cba64f 100644
+          --- a/layout.deskintl.h
+          +++ b/layout.deskintl.h
+          @@ -146,22 +146,6 @@ static struct layout layouts[NumLayouts] = {
+            * - layout: layout to switch to when key is pressed
+            */
+           static struct key keys_full[] = {
+          -  {"Esc", "Esc", 1.25, Code, KEY_ESC, .scheme = 1},
+          -  {"F1", "F1", 1.0, Code, KEY_F1, .scheme = 1},
+          -  {"F2", "F2", 1.0, Code, KEY_F2, .scheme = 1},
+          -  {"F3", "F3", 1.0, Code, KEY_F3, .scheme = 1},
+          -  {"F4", "F4", 1.0, Code, KEY_F4, .scheme = 1},
+          -  {"F5", "F5", 1.0, Code, KEY_F5, .scheme = 1},
+          -  {"F6", "F6", 1.0, Code, KEY_F6, .scheme = 1},
+          -  {"F7", "F7", 1.0, Code, KEY_F7, .scheme = 1},
+          -  {"F8", "F8", 1.0, Code, KEY_F8, .scheme = 1},
+          -  {"F9", "F9", 1.0, Code, KEY_F9, .scheme = 1},
+          -  {"F10", "F10", 1.0, Code, KEY_F10, .scheme = 1},
+          -  {"F11", "F11", 1.0, Code, KEY_F11, .scheme = 1},
+          -  {"F12", "F12", 1.0, Code, KEY_F12, .scheme = 1},
+          -  {"Del", "Del", 1.25, Code, KEY_DELETE, .scheme = 1},
+          -  {"", "", 0.0, EndRow},
+          -
+             {"`", "~", 1.0, Code, KEY_GRAVE},
+             {"1", "!", 1.0, Code, KEY_1},
+             {"2", "@", 1.0, Code, KEY_2},
+          @@ -195,7 +179,7 @@ static struct key keys_full[] = {
+             {"", "", 0.0, EndRow},
+
+             {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
+          -  {"Caps", "Caps", 1.0, Mod, CapsLock, .scheme = 1},
+          +  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
+             {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
+             {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
+             {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
+          @@ -240,17 +224,28 @@ static struct key keys_full[] = {
+           };
+
+           static struct key keys_special[] = {
+          -  {"", "", 13.25, Pad},
+          -  {"Ins", "Ins", 1.25, Code, KEY_INSERT, .scheme = 1},
+          -  {"", "", 0.0, EndRow},
+          -
+          -  {"", "", 14.5, Pad},
+          +  {"Esc", "Esc", 1.25, Code, KEY_ESC, .scheme = 1},
+          +  {"F1", "F1", 1.0, Code, KEY_F1, .scheme = 1},
+          +  {"F2", "F2", 1.0, Code, KEY_F2, .scheme = 1},
+          +  {"F3", "F3", 1.0, Code, KEY_F3, .scheme = 1},
+          +  {"F4", "F4", 1.0, Code, KEY_F4, .scheme = 1},
+          +  {"F5", "F5", 1.0, Code, KEY_F5, .scheme = 1},
+          +  {"F6", "F6", 1.0, Code, KEY_F6, .scheme = 1},
+          +  {"F7", "F7", 1.0, Code, KEY_F7, .scheme = 1},
+          +  {"F8", "F8", 1.0, Code, KEY_F8, .scheme = 1},
+          +  {"F9", "F9", 1.0, Code, KEY_F9, .scheme = 1},
+          +  {"F10", "F10", 1.0, Code, KEY_F10, .scheme = 1},
+          +  {"F11", "F11", 1.0, Code, KEY_F11, .scheme = 1},
+          +  {"F12", "F12", 1.0, Code, KEY_F12, .scheme = 1},
+          +  {"Del", "Del", 1.25, Code, KEY_DELETE, .scheme = 1},
+             {"", "", 0.0, EndRow},
+
+          -  {"", "", 14.5, Pad},
+          +  {"", "", 13.25, Pad},
+          +  {"Ins", "Ins", 1.25, Code, KEY_INSERT, .scheme = 1},
+             {"", "", 0.0, EndRow},
+
+          -  {"", "", 14.5, Pad},
+          +  {"Caps", "Caps", 1.25, Mod, CapsLock, .scheme = 1},
+          +  {"", "", 13.25, Pad},
+             {"", "", 0.0, EndRow},
+
+             {"⇧", "⇫", 2.5, Mod, Shift, .scheme = 1},
+          @@ -276,22 +271,6 @@ static struct key keys_special[] = {
+           };
+
+           static struct key keys_cyrillic[] = {
+          -  {"Esc", "Esc", 1.25, Code, KEY_ESC, .scheme = 1},
+          -  {"F1", "F1", 1.0, Code, KEY_F1, .scheme = 1},
+          -  {"F2", "F2", 1.0, Code, KEY_F2, .scheme = 1},
+          -  {"F3", "F3", 1.0, Code, KEY_F3, .scheme = 1},
+          -  {"F4", "F4", 1.0, Code, KEY_F4, .scheme = 1},
+          -  {"F5", "F5", 1.0, Code, KEY_F5, .scheme = 1},
+          -  {"F6", "F6", 1.0, Code, KEY_F6, .scheme = 1},
+          -  {"F7", "F7", 1.0, Code, KEY_F7, .scheme = 1},
+          -  {"F8", "F8", 1.0, Code, KEY_F8, .scheme = 1},
+          -  {"F9", "F9", 1.0, Code, KEY_F9, .scheme = 1},
+          -  {"F10", "F10", 1.0, Code, KEY_F10, .scheme = 1},
+          -  {"F11", "F11", 1.0, Code, KEY_F11, .scheme = 1},
+          -  {"F12", "F12", 1.0, Code, KEY_F12, .scheme = 1},
+          -  {"Del", "Del", 1.25, Code, KEY_DELETE, .scheme = 1},
+          -  {"", "", 0.0, EndRow},
+          -
+             {"ё", "Ё", 1.0, Code, KEY_GRAVE},
+             {"1", "!", 1.0, Code, KEY_1},
+             {"2", "\"", 1.0, Code, KEY_2},
+          @@ -325,7 +304,7 @@ static struct key keys_cyrillic[] = {
+             {"", "", 0.0, EndRow},
+
+             {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
+          -  {"Caps", "Caps", 1.0, Mod, CapsLock, .scheme = 1},
+          +  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
+             {"ф", "Ф", 1.0, Code, KEY_A},
+             {"ы", "Ы", 1.0, Code, KEY_S, &layouts[ComposeCyrI]},
+             {"в", "В", 1.0, Code, KEY_D},
+        '')
       ];
     }
   );
