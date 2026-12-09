@@ -115,6 +115,8 @@
           tag = inputs.tag.packages.${system}.tag;
           tag-organize = inputs.tag.packages.${system}.tag-organize;
           tag-view = inputs.tag.packages.${system}.tag-view;
+
+          wayland-pipewire-idle-inhibit = inputs.wayland-pipewire-idle-inhibit.packages.${system}.default;
         };
 
       nixosModules = rec {
